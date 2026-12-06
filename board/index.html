@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>任务墙 · HUAT 软件协会</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#board">跳到任务列表</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <div>
+            <p class="brand-sub">HUAT 软件协会 · 官网开发</p>
+            <h1 class="brand-title">任务墙</h1>
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <label class="milestone">
+            <span class="visually-hidden">版本</span>
+            <select id="milestone"></select>
+          </label>
+          <a id="repo-link" class="ghost-btn" href="#" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <div id="sample-banner" class="banner" hidden>
+      <div class="wrap">当前显示的是<strong>示例数据</strong>，仓库接入后会自动替换为真实任务。</div>
+    </div>
+
+    <main class="wrap">
+      <section class="hero" aria-labelledby="progress-title">
+        <div class="progress-card">
+          <h2 id="progress-title" class="visually-hidden">进度</h2>
+          <div class="progress-numbers">
+            <span class="big" id="done-count">0</span>
+            <span class="of">/ <span id="total-count">0</span> 张已完成</span>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-labelledby="progress-title" id="progress-bar" aria-valuemin="0" aria-valuemax="100"></div>
+          <ul class="progress-legend" id="progress-legend"></ul>
+        </div>
+
+        <details class="howto" id="howto">
+          <summary>
+            <span class="howto-title">第一次来？三步领一张卡</span>
+            <span class="howto-hint">展开</span>
+          </summary>
+          <ol class="howto-steps">
+            <li>
+              <span class="step-no">1</span>
+              <div><strong>挑一张「待领取」的卡</strong><p>点开看清"要做什么"和"不做什么"，估一下时间。一次只领一张，全员热身卡除外。</p></div>
+            </li>
+            <li>
+              <span class="step-no">2</span>
+              <div><strong>到 GitHub 评论 <code>/claim</code></strong><p>卡片里点「领取」，复制指令，去 issue 页面评论区粘贴发送。你的 GitHub 账号就是署名。</p></div>
+            </li>
+            <li>
+              <span class="step-no">3</span>
+              <div><strong>约 1 分钟后刷新</strong><p>卡片移到「进行中」并显示你的名字。做完提 PR，写上 <code>Closes #编号</code>，卡片会自动进入「待验收」。</p></div>
+            </li>
+          </ol>
+          <p class="howto-foot">不想做了？在 issue 下评论 <code>/unclaim</code> 即可释放，不用不好意思。</p>
+        </details>
+      </section>
+
+      <section class="toolbar" aria-label="筛选">
+        <div class="chips" id="group-chips" role="group" aria-label="按分组筛选"></div>
+        <div class="toolbar-right">
+          <label class="toggle">
+            <input type="checkbox" id="only-open" />
+            <span>只看可领取</span>
+          </label>
+          <label class="search">
+            <span class="visually-hidden">搜索任务</span>
+            <input type="search" id="search" placeholder="搜索标题、编号…" autocomplete="off" />
+          </label>
+        </div>
+      </section>
+
+      <nav class="status-tabs" id="status-tabs" aria-label="按状态切换"></nav>
+
+      <section id="board" class="board" aria-live="polite"></section>
+
+      <p id="empty" class="empty" hidden>没有符合条件的任务。</p>
+      <p id="error" class="error" hidden></p>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span id="updated">数据加载中…</span>
+        <span>任务以 GitHub Issues 为准 · 页面只显示 GitHub 用户名</span>
+      </div>
+    </footer>
+
+    <dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
+      <div class="drawer-inner" id="drawer-body"></div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

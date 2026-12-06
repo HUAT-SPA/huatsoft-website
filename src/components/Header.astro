@@ -1,0 +1,29 @@
+---
+// 顶部导航。导航项来自 src/data/site.ts 的 nav。
+// 手机端适配见 issue「导航栏手机端适配」。
+import { site } from '../data/site';
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">{site.name}</a>
+    <nav aria-label="主导航">
+      <ul class="nav-list">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={site.ojUrl} target="_blank" rel="noopener">OJ 平台 ↗</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

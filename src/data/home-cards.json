@@ -1,0 +1,17 @@
+[
+  {
+    "title": "关于协会",
+    "description": "算法方向和软件方向都在做什么。",
+    "href": "/about"
+  },
+  {
+    "title": "加入我们",
+    "description": "加入条件和报名流程。",
+    "href": "/join"
+  },
+  {
+    "title": "联系方式",
+    "description": "QQ 群、邮箱等联系渠道。",
+    "href": "/contact"
+  }
+]

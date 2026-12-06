@@ -1,0 +1,28 @@
+# 每个 PR 和每次推送到 main 都会跑：密钥检查 + 构建。
+# 不通过就不能合并（需在仓库设置里开启分支保护）。
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 检查密钥
+        run: npm run check:secrets
+
+      - name: 构建
+        run: npm run build

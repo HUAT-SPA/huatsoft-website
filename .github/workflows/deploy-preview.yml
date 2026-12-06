@@ -1,0 +1,47 @@
+# 合并到 main 后，自动构建并部署到腾讯云预览机。
+# 需要的 secrets 见 docs/维护者-部署与仓库设置.md；没配置时自动跳过部署步骤。
+name: Deploy Preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      PREVIEW_HOST: ${{ secrets.PREVIEW_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: 未配置预览机，跳过部署
+        if: env.PREVIEW_HOST == ''
+        run: echo "未设置 PREVIEW_HOST 等 secrets，跳过部署。"
+
+      - name: 配置 SSH
+        if: env.PREVIEW_HOST != ''
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.PREVIEW_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "${{ secrets.PREVIEW_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: 同步到预览机
+        if: env.PREVIEW_HOST != ''
+        run: |
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            dist/ "${{ secrets.PREVIEW_USER }}@${{ secrets.PREVIEW_HOST }}:${{ secrets.PREVIEW_PATH }}/"

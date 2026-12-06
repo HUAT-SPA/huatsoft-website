@@ -1,0 +1,28 @@
+---
+// 首页。Hero 区完善见 issue「首页 Hero 区」，OJ 入口见 issue「OJ 入口区块」。
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from '../components/Card.astro';
+import Todo from '../components/Todo.astro';
+import { site } from '../data/site';
+import cards from '../data/home-cards.json';
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>{site.name}</h1>
+    <p class="lead">{site.fullName} · 算法方向 & 软件方向</p>
+    <Todo issue="首页 Hero 区" />
+  </section>
+
+  <section>
+    <h2>OJ 平台</h2>
+    <Todo issue="OJ 入口区块" />
+  </section>
+
+  <section>
+    <h2>快速入口</h2>
+    <div class="card-grid">
+      {cards.map((card) => <Card {...card} />)}
+    </div>
+  </section>
+</BaseLayout>

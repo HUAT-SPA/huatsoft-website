@@ -1,0 +1,29 @@
+# 构建产物
+dist/
+.astro/
+
+# 依赖
+node_modules/
+
+# 日志
+npm-debug.log*
+*.log
+
+# 环境变量与密钥 —— 永远不要提交！
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# 编辑器 / 系统
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# 任务墙线上数据（由 Actions 生成，不提交；示例数据 tasks.sample.json 要提交）
+board/data/tasks.json

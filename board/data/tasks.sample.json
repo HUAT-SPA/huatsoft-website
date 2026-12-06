@@ -1,0 +1,1335 @@
+{
+  "generatedAt": "2026-12-06T09:35:24.348Z",
+  "sample": true,
+  "repo": "OWNER/huatsoft-website",
+  "repoUrl": "https://github.com/OWNER/huatsoft-website",
+  "tasks": [
+    {
+      "number": 1,
+      "title": "热身：在贡献者名单里加上你自己",
+      "url": "https://github.com/OWNER/huatsoft-website/issues/1",
+      "milestone": "v0.1",
+      "status": "review",
+      "closedAt": null,
+      "labels": [
+        "v0.1",
+        "热身",
+        "全员"
+      ],
+      "group": "全员",
+      "multi": true,
+      "kinds": [
+        "热身"
+      ],
+      "assignees": [
+        {
+          "login": "member-a",
+          "pr": {
+            "number": 21,
+            "url": "https://github.com/OWNER/huatsoft-website/pull/21",
+            "state": "MERGED"
+          }
+        },
+        {
+          "login": "member-b",
+          "pr": {
+            "number": 22,
+            "url": "https://github.com/OWNER/huatsoft-website/pull/22",
+            "state": "OPEN"
+          }
+        },
+        {
+          "login": "member-c",
+          "pr": null
+        },
+        {
+          "login": "member-d",
+          "pr": null
+        }
+      ],
+      "prs": [
+        {
+          "number": 21,
+          "url": "https://github.com/OWNER/huatsoft-website/pull/21",
+          "state": "MERGED",
+          "isDraft": false,
+          "author": "member-a"
+        },
+        {
+          "number": 22,
+          "url": "https://github.com/OWNER/huatsoft-website/pull/22",
+          "state": "OPEN",
+          "isDraft": false,
+          "author": "member-b"
+        }
+      ],
+      "note": "**每人都做一次。** 6 个人会同时改同一个文件，大概率遇到合并冲突——这是故意的，冲突怎么解决本身就是这个任务要练的。",
+      "summary": "你自己：第一次完整走通\"分支 → 提交 → PR → 审查 → 合并\"。",
+      "todo": {
+        "title": "要做什么",
+        "items": [
+          {
+            "text": "克隆仓库，`npm install`，`npm run dev` 能在本地打开网站（截一张图贴到 PR 里）",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "新建分支 `docs/contributor-<你的GitHub用户名>`",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "在 `CONTRIBUTORS.md` 末尾加一行：`- @你的GitHub用户名 —— 一句话介绍自己`",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "提交、推送、开 PR，在描述里写 `Refs #本issue编号`（这个 issue 是 6 人共用的，**不要写 Closes**，否则第一个人合并就把它关了）",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "如果 GitHub 提示冲突（This branch has conflicts），在本地 `git pull origin main` 解决冲突后重新推送",
+            "depth": 0,
+            "checkbox": true
+          }
+        ],
+        "text": []
+      },
+      "notDo": {
+        "title": "不做什么",
+        "items": [
+          {
+            "text": "不写真实姓名、学号、联系方式",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "不改其他文件",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "acceptance": {
+        "title": "验收用例",
+        "items": [
+          {
+            "text": "PR 里只改了 `CONTRIBUTORS.md` 一个文件，只多了一行",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "格式和其他行一致",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "PR 附有本地运行截图",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "refs": {
+        "title": "参考",
+        "items": [
+          {
+            "text": "`CONTRIBUTING.md`",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "`docs/踩坑.md` 里的 `non-fast-forward` 条目",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "roles": {
+        "实施者": "全员",
+        "验收人": "组长",
+        "预计用时": "30–60 分钟"
+      }
+    },
+    {
+      "number": 2,
+      "title": "热身：照示范做一个首页卡片的变体",
+      "url": "https://github.com/OWNER/huatsoft-website/issues/2",
+      "milestone": "v0.1",
+      "status": "doing",
+      "closedAt": null,
+      "labels": [
+        "v0.1",
+        "热身",
+        "全员"
+      ],
+      "group": "全员",
+      "multi": true,
+      "kinds": [
+        "热身"
+      ],
+      "assignees": [
+        {
+          "login": "member-a",
+          "pr": null
+        }
+      ],
+      "prs": [],
+      "note": "**每人做一个，变体不能和别人重复。** 先看负责人的示范录屏 / 文档，再做自己的变体。",
+      "summary": "你自己：理解\"数据和页面分开\"——网站内容放在 `src/data/`，页面负责读数据并显示。",
+      "todo": {
+        "title": "要做什么",
+        "items": [
+          {
+            "text": "读 `docs/示范-给首页加一张卡片.md`，做第 1 步的\"先预测\"",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "在本 issue 下留言认领一个变体（先到先得，避免重复）：",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "A. 给卡片加可选字段 `tag`，没有 tag 的卡片不显示",
+            "depth": 1,
+            "checkbox": false
+          },
+          {
+            "text": "B. 卡片按 `title` 排序显示",
+            "depth": 1,
+            "checkbox": false
+          },
+          {
+            "text": "C. 卡片悬停时有轻微上浮效果（改 CSS）",
+            "depth": 1,
+            "checkbox": false
+          },
+          {
+            "text": "D. 卡片数量为 0 时显示\"暂无内容\"",
+            "depth": 1,
+            "checkbox": false
+          },
+          {
+            "text": "E. 给 `Card` 组件加一个可选的 `icon`（emoji 即可）",
+            "depth": 1,
+            "checkbox": false
+          },
+          {
+            "text": "F. 自己提一个，组长同意即可",
+            "depth": 1,
+            "checkbox": false
+          },
+          {
+            "text": "完成后在 PR 里回答三个问题：我改了哪个文件？为什么页面会变？我做的\"故意弄错\"看到了什么报错？",
+            "depth": 0,
+            "checkbox": true
+          }
+        ],
+        "text": []
+      },
+      "notDo": {
+        "title": "不做什么",
+        "items": [
+          {
+            "text": "不改卡片以外的页面结构",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "示范里的\"OJ 平台卡片\"由负责人演示时提交，不要重复加",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "acceptance": {
+        "title": "验收用例",
+        "items": [
+          {
+            "text": "变体按描述生效",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "原有三张卡片仍然正常显示、可点击",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "变体 A/D/E：分别测\"有该字段\"和\"没有该字段\"（或\"0 张卡片\"）两种情况",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "refs": null,
+      "roles": {
+        "实施者": "全员",
+        "验收人": "同组搭档",
+        "预计用时": "1–2 小时"
+      }
+    },
+    {
+      "number": 3,
+      "title": "首页 Hero 区",
+      "url": "https://github.com/OWNER/huatsoft-website/issues/3",
+      "milestone": "v0.1",
+      "status": "doing",
+      "closedAt": null,
+      "labels": [
+        "v0.1",
+        "A组",
+        "页面"
+      ],
+      "group": "A组",
+      "multi": false,
+      "kinds": [
+        "页面"
+      ],
+      "assignees": [
+        {
+          "login": "member-e",
+          "pr": null
+        }
+      ],
+      "prs": [],
+      "note": "",
+      "summary": "第一次打开官网的新生：3 秒内知道\"这是什么协会、我能在这里做什么、下一步点哪里\"。",
+      "todo": {
+        "title": "要做什么",
+        "items": [
+          {
+            "text": "完善 `src/pages/index.astro` 顶部的 Hero 区：协会名、一句话介绍、两个按钮（「去 OJ 刷题」→ OJ 地址，新窗口；「加入我们」→ `/join`）",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "按钮样式写进 `src/styles/global.css`（类名建议 `.btn`、`.btn-primary`），用已有 CSS 变量，以后其他页面也能复用",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "删掉 Hero 区里的 `<Todo issue=\"首页 Hero 区\" />`",
+            "depth": 0,
+            "checkbox": true
+          }
+        ],
+        "text": []
+      },
+      "notDo": {
+        "title": "不做什么",
+        "items": [
+          {
+            "text": "不做轮播图、动画、背景视频",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "不改下面的\"OJ 平台\"\"快速入口\"区块（其他 issue 负责）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "一句话介绍先写草稿，在 PR 里请负责人确认文案",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "acceptance": {
+        "title": "验收用例",
+        "items": [
+          {
+            "text": "电脑宽度（≥1024px）和手机宽度（375px）下，标题、介绍、两个按钮都完整显示，不溢出、不重叠",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "只用 Tab 键能依次聚焦到两个按钮，聚焦时有明显轮廓，回车能打开",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "「去 OJ 刷题」在新标签页打开；「加入我们」在当前页跳转",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "OJ 地址从 `src/data/site.ts` 的 `ojUrl` 读取，不写死",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "refs": {
+        "title": "参考",
+        "items": [
+          {
+            "text": "浏览器开发者工具（F12）→ 切换设备模式，可模拟手机宽度",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "roles": {
+        "实施者": "A 组",
+        "验收人": "B 组任一人",
+        "预计用时": "2–3 小时",
+        "做不完时可以砍掉": "按钮悬停效果"
+      }
+    },
+    {
+      "number": 4,
+      "title": "导航栏手机端适配",
+      "url": "https://github.com/OWNER/huatsoft-website/issues/4",
+      "milestone": "v0.1",
+      "status": "todo",
+      "closedAt": null,
+      "labels": [
+        "v0.1",
+        "A组",
+        "样式"
+      ],
+      "group": "A组",
+      "multi": false,
+      "kinds": [
+        "样式"
+      ],
+      "assignees": [],
+      "prs": [],
+      "note": "",
+      "summary": "用手机打开官网的同学（大多数人会从 QQ 群链接用手机打开）：导航不挤成一团，能点到每个页面。",
+      "todo": {
+        "title": "要做什么",
+        "items": [
+          {
+            "text": "在 375px 宽度下检查 `src/components/Header.astro`，现在导航会换行挤在一起",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "选一种方案实现，并在 PR 里说明为什么选它：",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "方案 1：窄屏时导航项横向滚动",
+            "depth": 1,
+            "checkbox": false
+          },
+          {
+            "text": "方案 2：窄屏时折叠成「菜单」按钮，点击展开（需要少量 JS，或用 `<details>` 元素免 JS）",
+            "depth": 1,
+            "checkbox": false
+          },
+          {
+            "text": "当前页面的导航项保持高亮（已有 `aria-current` 逻辑，不要弄丢）",
+            "depth": 0,
+            "checkbox": true
+          }
+        ],
+        "text": []
+      },
+      "notDo": {
+        "title": "不做什么",
+        "items": [
+          {
+            "text": "不改导航项内容和顺序（在 `site.ts` 里，由负责人决定）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "不引入 UI 框架或图标库",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "acceptance": {
+        "title": "验收用例",
+        "items": [
+          {
+            "text": "375px、768px、1280px 三种宽度下，所有导航项都能看到并点到",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "如果做了折叠菜单：只用键盘能打开菜单并选中某一项；再次点击能收起",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "在 `/join` 页面时，「加入我们」处于高亮状态",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "页面不出现横向滚动条（方案 1 的导航条内部滚动除外）",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "refs": null,
+      "roles": {
+        "实施者": "A 组",
+        "验收人": "C 组任一人",
+        "预计用时": "2–4 小时",
+        "做不完时可以砍掉": "展开/收起动画"
+      }
+    },
+    {
+      "number": 5,
+      "title": "页脚",
+      "url": "https://github.com/OWNER/huatsoft-website/issues/5",
+      "milestone": "v0.1",
+      "status": "review",
+      "closedAt": null,
+      "labels": [
+        "v0.1",
+        "A组",
+        "入门"
+      ],
+      "group": "A组",
+      "multi": false,
+      "kinds": [
+        "入门"
+      ],
+      "assignees": [
+        {
+          "login": "member-f",
+          "pr": {
+            "number": 23,
+            "url": "https://github.com/OWNER/huatsoft-website/pull/23",
+            "state": "OPEN"
+          }
+        }
+      ],
+      "prs": [
+        {
+          "number": 23,
+          "url": "https://github.com/OWNER/huatsoft-website/pull/23",
+          "state": "OPEN",
+          "isDraft": false,
+          "author": "member-f"
+        }
+      ],
+      "note": "",
+      "summary": "滚到页面底部的访客：能找到 OJ 和联系方式，知道网站属于谁。",
+      "todo": {
+        "title": "要做什么",
+        "items": [
+          {
+            "text": "`src/components/Footer.astro`：年份改为构建时自动生成（不再写死 2026）",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "加入两三个链接：OJ 平台（新窗口）、联系方式（`/contact`）、GitHub 仓库地址",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "删掉 `TODO` 注释",
+            "depth": 0,
+            "checkbox": true
+          }
+        ],
+        "text": []
+      },
+      "notDo": {
+        "title": "不做什么",
+        "items": [
+          {
+            "text": "不放备案号以外的法律声明（备案号文字由负责人提供，先留注释位置）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "不放二维码图片",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "acceptance": {
+        "title": "验收用例",
+        "items": [
+          {
+            "text": "页脚年份等于当前年份（在 PR 里说明你是怎么验证\"会自动变\"的）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "每个链接都能打开正确的页面；外链在新标签页打开",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "手机宽度下页脚文字不溢出",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "所有页面（含 404）的页脚都一致",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "refs": null,
+      "roles": {
+        "实施者": "A 组",
+        "验收人": "B 组任一人",
+        "预计用时": "1–2 小时"
+      }
+    },
+    {
+      "number": 6,
+      "title": "关于协会页",
+      "url": "https://github.com/OWNER/huatsoft-website/issues/6",
+      "milestone": "v0.1",
+      "status": "todo",
+      "closedAt": null,
+      "labels": [
+        "v0.1",
+        "B组",
+        "页面"
+      ],
+      "group": "B组",
+      "multi": false,
+      "kinds": [
+        "页面"
+      ],
+      "assignees": [],
+      "prs": [],
+      "note": "",
+      "summary": "想了解协会的新生：知道协会有哪两个方向、各自在做什么、适合什么样的人。",
+      "todo": {
+        "title": "要做什么",
+        "items": [
+          {
+            "text": "内容放在新建的 `src/data/about.json`（或 `.ts`），页面 `src/pages/about.astro` 读取显示",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "至少包含：协会简介、算法方向（ACM 队伍带领，主要做什么）、软件方向（主要做什么）",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "两个方向各有一个锚点（如 `/about#algo`、`/about#software`），方便首页或别处直接链接",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "删掉 `<Todo issue=\"关于协会页\" />`",
+            "depth": 0,
+            "checkbox": true
+          }
+        ],
+        "text": []
+      },
+      "notDo": {
+        "title": "不做什么",
+        "items": [
+          {
+            "text": "**不写成员真实姓名和照片**",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "**不写获奖成果**（v0.2 的\"成果展示\"单独做，需要先征得队员同意）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "不写\"保证就业\"\"保证拿奖\"之类的承诺",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "文案先写草稿，内容在 PR 里请负责人逐条确认，标【待确认】的地方不要自己编",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "acceptance": {
+        "title": "验收用例",
+        "items": [
+          {
+            "text": "访问 `/about#software` 能直接滚动到软件方向部分",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "删掉 JSON 里某个方向的描述字段，页面不报错（显示为空或不显示该段）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "标题层级正确：页面只有一个 `<h1>`，两个方向用 `<h2>`",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "手机宽度下排版正常",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "refs": null,
+      "roles": {
+        "实施者": "B 组",
+        "验收人": "C 组任一人",
+        "预计用时": "2–3 小时",
+        "做不完时可以砍掉": "方向介绍的图标 / 配图"
+      }
+    },
+    {
+      "number": 7,
+      "title": "加入条件页",
+      "url": "https://github.com/OWNER/huatsoft-website/issues/7",
+      "milestone": "v0.1",
+      "status": "todo",
+      "closedAt": null,
+      "labels": [
+        "v0.1",
+        "B组",
+        "页面"
+      ],
+      "group": "B组",
+      "multi": false,
+      "kinds": [
+        "页面"
+      ],
+      "assignees": [],
+      "prs": [],
+      "note": "",
+      "summary": "想加入协会的同学：看完就知道\"我能不能加入、要做什么准备、下一步找谁\"。",
+      "todo": {
+        "title": "要做什么",
+        "items": [
+          {
+            "text": "内容放在 `src/data/join.json`，页面 `src/pages/join.astro` 读取显示",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "包含：加入条件（分方向写）、报名流程（步骤用 B3 的组件，B3 未完成时先用普通有序列表）、常见问题 FAQ 3–5 条",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "FAQ 用 `<details><summary>` 实现折叠，不需要写 JS",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "删掉 `<Todo issue=\"加入条件页\" />`",
+            "depth": 0,
+            "checkbox": true
+          }
+        ],
+        "text": []
+      },
+      "notDo": {
+        "title": "不做什么",
+        "items": [
+          {
+            "text": "**不做在线报名表单**（不收集任何个人信息；报名方式写\"加 QQ 群\"之类，具体由负责人提供）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "加入条件、群号等【待确认】内容不要自己编，先用占位文字，在 PR 里请负责人提供",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "不写\"零基础也能拿奖\"之类的承诺",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "acceptance": {
+        "title": "验收用例",
+        "items": [
+          {
+            "text": "只用键盘能逐个展开 / 收起 FAQ",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "`join.json` 里 FAQ 为空数组时，FAQ 区块整体不显示（不出现空标题）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "手机宽度下排版正常",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "页面上没有任何真实个人联系方式（手机号、个人 QQ）",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "refs": null,
+      "roles": {
+        "实施者": "B 组",
+        "验收人": "A 组任一人",
+        "预计用时": "2–3 小时",
+        "做不完时可以砍掉": "FAQ 只保留 3 条"
+      }
+    },
+    {
+      "number": 8,
+      "title": "步骤条组件 Steps",
+      "url": "https://github.com/OWNER/huatsoft-website/issues/8",
+      "milestone": "v0.1",
+      "status": "todo",
+      "closedAt": null,
+      "labels": [
+        "v0.1",
+        "B组",
+        "组件"
+      ],
+      "group": "B组",
+      "multi": false,
+      "kinds": [
+        "组件"
+      ],
+      "assignees": [],
+      "prs": [],
+      "note": "",
+      "summary": "以后写\"报名流程\"\"比赛流程\"\"环境安装步骤\"的同学：有一个现成的步骤组件可以直接用，不用每次重写样式。",
+      "todo": {
+        "title": "要做什么",
+        "items": [
+          {
+            "text": "新建 `src/components/Steps.astro`，接收一个数组：`steps: { title: string; description?: string }[]`",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "显示为带序号的竖向步骤条（序号圆圈 + 标题 + 可选说明）",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "语义上用 `<ol>` 有序列表",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "在 `src/components/Steps.astro` 顶部注释写清用法示例",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "和 B2 的同学约定好数据格式，交给 B2 在加入页使用",
+            "depth": 0,
+            "checkbox": true
+          }
+        ],
+        "text": []
+      },
+      "notDo": {
+        "title": "不做什么",
+        "items": [
+          {
+            "text": "不做横向步骤条、不做\"当前进行到第几步\"的状态",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "不引入第三方组件库",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "acceptance": {
+        "title": "验收用例",
+        "items": [
+          {
+            "text": "传入 1 步、3 步、8 步，都能正常显示",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "某一步没有 `description` 时只显示标题，不留空白占位",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "传入空数组时组件什么都不渲染，不报错",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "读屏或查看 HTML：结构是 `<ol><li>…</li></ol>`",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "refs": null,
+      "roles": {
+        "实施者": "B 组",
+        "验收人": "A 组任一人",
+        "预计用时": "2 小时"
+      }
+    },
+    {
+      "number": 9,
+      "title": "联系方式页",
+      "url": "https://github.com/OWNER/huatsoft-website/issues/9",
+      "milestone": "v0.1",
+      "status": "todo",
+      "closedAt": null,
+      "labels": [
+        "v0.1",
+        "C组",
+        "页面"
+      ],
+      "group": "C组",
+      "multi": false,
+      "kinds": [
+        "页面"
+      ],
+      "assignees": [],
+      "prs": [],
+      "note": "",
+      "summary": "想咨询或合作的人：找到协会的公开联系渠道。",
+      "todo": {
+        "title": "要做什么",
+        "items": [
+          {
+            "text": "内容放在 `src/data/contact.json`，每条包含：`type`（如\"QQ 群\"）、`value`（如群号）、可选 `href`（如邮箱的 `mailto:` 链接）、可选 `note`",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "页面 `src/pages/contact.astro` 读取并以卡片或列表显示",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "群号旁边加一个「复制」按钮，点击后复制到剪贴板并提示\"已复制\"（这是本任务唯一需要写 JS 的地方）",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "删掉 `<Todo issue=\"联系方式页\" />`",
+            "depth": 0,
+            "checkbox": true
+          }
+        ],
+        "text": []
+      },
+      "notDo": {
+        "title": "不做什么",
+        "items": [
+          {
+            "text": "**只放协会公共渠道**（QQ 群、协会邮箱、公众号），**不放任何个人手机号或个人 QQ**",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "群号、邮箱等由负责人提供，先用占位值（如 `000000000`）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "不放二维码图片（v0.2 再考虑）",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "acceptance": {
+        "title": "验收用例",
+        "items": [
+          {
+            "text": "点击「复制」后，粘贴得到的内容与显示的群号完全一致",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "「复制」按钮能用键盘聚焦并按回车触发",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "有 `href` 的条目可以点击（邮箱点了打开邮件客户端），没有 `href` 的只显示文字",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "`contact.json` 只有 1 条时排版正常",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "refs": {
+        "title": "参考",
+        "items": [
+          {
+            "text": "MDN：`navigator.clipboard.writeText`",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "roles": {
+        "实施者": "C 组",
+        "验收人": "B 组任一人",
+        "预计用时": "2–3 小时",
+        "做不完时可以砍掉": "复制按钮（只显示文字）"
+      }
+    },
+    {
+      "number": 10,
+      "title": "OJ 入口区块",
+      "url": "https://github.com/OWNER/huatsoft-website/issues/10",
+      "milestone": "v0.1",
+      "status": "todo",
+      "closedAt": null,
+      "labels": [
+        "v0.1",
+        "C组",
+        "页面"
+      ],
+      "group": "C组",
+      "multi": false,
+      "kinds": [
+        "页面"
+      ],
+      "assignees": [],
+      "prs": [],
+      "note": "",
+      "summary": "来刷题的同学（目前官网最主要的访客）：在首页一眼找到 OJ，知道 OJ 能做什么。",
+      "todo": {
+        "title": "要做什么",
+        "items": [
+          {
+            "text": "新建 `src/components/OjEntry.astro`，在首页\"OJ 平台\"区块使用",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "内容：一句话说明（如\"协会自建的在线评测平台，支持题库练习与校内比赛\"）、2–3 个特点、一个醒目的「进入 OJ」按钮（新窗口）",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "OJ 地址读 `src/data/site.ts` 的 `ojUrl`",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "如果 A1 已经做了 `.btn` 样式，复用它；没做完就先和 A 组沟通，不要各写一套",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "删掉首页的 `<Todo issue=\"OJ 入口区块\" />`",
+            "depth": 0,
+            "checkbox": true
+          }
+        ],
+        "text": []
+      },
+      "notDo": {
+        "title": "不做什么",
+        "items": [
+          {
+            "text": "不在官网里嵌入 OJ 页面（iframe）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "不调用 OJ 的接口显示题目数、在线人数等（v0.1 纯静态）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "不放 OJ 截图（截图会过时）",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "acceptance": {
+        "title": "验收用例",
+        "items": [
+          {
+            "text": "「进入 OJ」在新标签页打开正确地址",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "把 `site.ts` 里的 `ojUrl` 临时改成别的值，按钮跳转跟着变（验证完改回来）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "手机宽度下按钮足够大，好点（高度不小于 44px）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "键盘能聚焦到按钮",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "refs": null,
+      "roles": {
+        "实施者": "C 组",
+        "验收人": "A 组任一人",
+        "预计用时": "2 小时"
+      }
+    },
+    {
+      "number": 11,
+      "title": "404 页",
+      "url": "https://github.com/OWNER/huatsoft-website/issues/11",
+      "milestone": "v0.1",
+      "status": "done",
+      "closedAt": "2026-12-06T10:00:00Z",
+      "labels": [
+        "v0.1",
+        "C组",
+        "入门"
+      ],
+      "group": "C组",
+      "multi": false,
+      "kinds": [
+        "入门"
+      ],
+      "assignees": [
+        {
+          "login": "member-c",
+          "pr": {
+            "number": 24,
+            "url": "https://github.com/OWNER/huatsoft-website/pull/24",
+            "state": "MERGED"
+          }
+        }
+      ],
+      "prs": [
+        {
+          "number": 24,
+          "url": "https://github.com/OWNER/huatsoft-website/pull/24",
+          "state": "MERGED",
+          "isDraft": false,
+          "author": "member-c"
+        }
+      ],
+      "note": "",
+      "summary": "点到失效链接或输错网址的访客：不被一个光秃秃的错误页吓走，能回到有用的地方。",
+      "todo": {
+        "title": "要做什么",
+        "items": [
+          {
+            "text": "完善 `src/pages/404.astro`：友好的说明文字、返回首页按钮、2–3 个常用入口（OJ、加入我们、联系方式）",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "可以加一点\"程序员梗\"的趣味，但不要影响找到出口",
+            "depth": 0,
+            "checkbox": true
+          }
+        ],
+        "text": []
+      },
+      "notDo": {
+        "title": "不做什么",
+        "items": [
+          {
+            "text": "不做自动跳转（几秒后跳回首页会打断用户）",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "不加大图片或动画",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "acceptance": {
+        "title": "验收用例",
+        "items": [
+          {
+            "text": "本地运行 `npm run build` 后再 `npm run preview`，访问一个不存在的地址（如 `/abcdef`），显示你做的 404 页",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "页面上的每个链接都能打开正确的页面",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "页面标题（浏览器标签上的文字）是\"页面不存在 | HUAT 软件协会\"",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "手机宽度下正常",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "refs": null,
+      "roles": {
+        "实施者": "C 组",
+        "验收人": "B 组任一人",
+        "预计用时": "1–2 小时"
+      }
+    },
+    {
+      "number": 12,
+      "title": "v0.1 上线前整体验收",
+      "url": "https://github.com/OWNER/huatsoft-website/issues/12",
+      "milestone": "v0.1",
+      "status": "todo",
+      "closedAt": null,
+      "labels": [
+        "v0.1",
+        "验收"
+      ],
+      "group": "",
+      "multi": false,
+      "kinds": [
+        "验收"
+      ],
+      "assignees": [],
+      "prs": [],
+      "note": "所有 v0.1 页面 issue 关闭后再开始。由组长组织，至少两个人一起走一遍。",
+      "summary": "所有访客：正式上线前确认整站没有明显问题。",
+      "todo": {
+        "title": "要做什么",
+        "items": [
+          {
+            "text": "**链接**：每个页面的每个链接都点一遍，没有 404（故意的 404 页除外）",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "**手机**：用真手机（不只是开发者工具）打开每个页面",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "**键盘**：不用鼠标，只用 Tab / 回车完成\"首页 → 加入我们 → 展开 FAQ → 联系方式 → 复制群号\"",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "**内容**：所有【待确认】占位都已被负责人确认的真实内容替换；全站搜索 `Todo` / `TODO` / `待确认` 没有残留",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "**隐私**：全站没有个人手机号、个人 QQ、学号、未经同意的真实姓名",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "**标题**：每个页面的浏览器标签标题正确",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "**构建**：CI 通过，预览站显示的是最新版本",
+            "depth": 0,
+            "checkbox": true
+          },
+          {
+            "text": "**非作者复现**：随机挑一个模块，由不是作者的人在本地从零 `git clone` 跑起来",
+            "depth": 0,
+            "checkbox": true
+          }
+        ],
+        "text": [
+          "逐项检查，有问题就开新的 Bug issue，不在本 issue 里直接修："
+        ]
+      },
+      "notDo": {
+        "title": "不做什么",
+        "items": [
+          {
+            "text": "不在验收期间加新功能",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "acceptance": {
+        "title": "验收用例",
+        "items": [
+          {
+            "text": "上面清单全部勾选",
+            "depth": 0,
+            "checkbox": false
+          },
+          {
+            "text": "发现的 Bug issue 全部关闭或由负责人标记为\"v0.2 再修\"",
+            "depth": 0,
+            "checkbox": false
+          }
+        ],
+        "text": []
+      },
+      "refs": null,
+      "roles": {
+        "实施者": "组长 + 1 名组员",
+        "最终确认": "负责人（确认后由负责人部署到正式环境）",
+        "预计用时": "1–2 小时"
+      }
+    }
+  ]
+}

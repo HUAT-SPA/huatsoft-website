@@ -1,0 +1,13 @@
+---
+// 占位提示块：标记"这里还没做"。对应 issue 完成后整块删掉。
+// 用法：<Todo issue="加入条件页" />
+interface Props {
+  issue: string;
+}
+
+const { issue } = Astro.props;
+---
+
+<div class="todo" role="note">
+  <strong>建设中</strong>：本部分由 issue「{issue}」负责完成。
+</div>

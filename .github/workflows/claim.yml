@@ -1,0 +1,128 @@
+# 在任务卡 issue 下评论 /claim 领取、/unclaim 释放。
+# 规则：
+#   - 只处理进了版本里程碑的 issue（任务卡）
+#   - 普通卡只能一人领取；带「全员」标签的卡每人都可以领
+#   - 每人同时只能有一张进行中的普通卡
+# 领取/释放成功后，调用 board.yml 重新生成并部署任务墙。
+name: Claim
+
+on:
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: claim-${{ github.event.issue.number }}
+
+jobs:
+  claim:
+    if: ${{ !github.event.issue.pull_request && (startsWith(github.event.comment.body, '/claim') || startsWith(github.event.comment.body, '/unclaim')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    outputs:
+      changed: ${{ steps.run.outputs.changed }}
+    steps:
+      - id: run
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue = context.payload.issue;
+            const comment = context.payload.comment;
+            const user = comment.user.login;
+            const number = issue.number;
+            const cmd = comment.body.trim().split(/\s+/)[0];
+            const labels = issue.labels.map((l) => l.name);
+            const multi = labels.includes('全员');
+            const assignees = issue.assignees.map((a) => a.login);
+
+            const reply = (body) => github.rest.issues.createComment({ owner, repo, issue_number: number, body });
+            const react = (content) =>
+              github.rest.reactions.createForIssueComment({ owner, repo, comment_id: comment.id, content });
+            core.setOutput('changed', 'false');
+
+            if (cmd !== '/claim' && cmd !== '/unclaim') return;
+
+            if (!issue.milestone) {
+              await reply(`@${user} 这个 issue 不是任务卡（没有版本里程碑），不能领取。`);
+              return;
+            }
+            if (issue.state === 'closed') {
+              await reply(`@${user} 这张卡已经关闭了，去任务墙挑一张「待领取」的吧。`);
+              return;
+            }
+
+            if (cmd === '/claim') {
+              if (assignees.includes(user)) {
+                await react('eyes');
+                await reply(`@${user} 你已经领取了这张卡，不用重复领取。`);
+                return;
+              }
+              if (!multi && assignees.length) {
+                await reply(`@${user} 这张卡已经被 @${assignees[0]} 领取了，去任务墙挑一张别的吧。`);
+                return;
+              }
+              if (!multi) {
+                const mine = await github.paginate(github.rest.issues.listForRepo, {
+                  owner, repo, assignee: user, state: 'open', per_page: 100,
+                });
+                const busy = mine.filter(
+                  (i) => !i.pull_request && i.number !== number && i.milestone && !i.labels.some((l) => l.name === '全员'),
+                );
+                if (busy.length) {
+                  await reply(
+                    `@${user} 你还有进行中的卡 #${busy[0].number}。每人同时只领一张，先完成它，或在那张卡下评论 \`/unclaim\` 释放后再来。`,
+                  );
+                  return;
+                }
+              }
+
+              await github.rest.issues.addAssignees({ owner, repo, issue_number: number, assignees: [user] });
+              // 没有仓库权限的账号会被 GitHub 静默忽略，这里核对一次
+              const { data: fresh } = await github.rest.issues.get({ owner, repo, issue_number: number });
+              if (!fresh.assignees.some((a) => a.login === user)) {
+                await reply(`@${user} 领取失败：你的账号还不是仓库成员。请把 GitHub 用户名发给负责人，加入后再评论 \`/claim\`。`);
+                return;
+              }
+              await github.rest.issues.addLabels({ owner, repo, issue_number: number, labels: ['进行中'] });
+              await react('+1');
+              await reply(
+                [
+                  `@${user} 领取成功 🎉 任务墙约 1 分钟后更新。`,
+                  '',
+                  '接下来：',
+                  '1. 从最新的 `main` 拉一个分支开始做',
+                  `2. 提 PR 时在描述里写 \`${multi ? 'Refs' : 'Closes'} #${number}\``,
+                  '3. 做不下去了随时评论 `/unclaim` 释放，或者在这里提问',
+                ].join('\n'),
+              );
+              core.setOutput('changed', 'true');
+              return;
+            }
+
+            // /unclaim
+            if (!assignees.includes(user)) {
+              await reply(`@${user} 你没有领取这张卡，不需要释放。`);
+              return;
+            }
+            await github.rest.issues.removeAssignees({ owner, repo, issue_number: number, assignees: [user] });
+            if (assignees.length === 1) {
+              try {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: number, name: '进行中' });
+              } catch (e) {
+                if (e.status !== 404) throw e;
+              }
+            }
+            await react('+1');
+            await reply(`@${user} 已释放这张卡，谢谢告知。任务墙约 1 分钟后更新。`);
+            core.setOutput('changed', 'true');
+
+  board:
+    needs: claim
+    if: ${{ needs.claim.outputs.changed == 'true' }}
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    uses: ./.github/workflows/board.yml
+    secrets: inherit

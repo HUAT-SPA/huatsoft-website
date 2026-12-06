@@ -1,0 +1,60 @@
+# 重新生成任务墙数据并部署到服务器。
+# 触发：issue / PR 变化、每小时兜底一次、手动、以及被 claim.yml 调用
+# （机器人用 GITHUB_TOKEN 改 issue 不会触发其他工作流，所以 claim.yml 要显式调用这里）。
+# 需要的 secrets 见 docs/维护者-任务墙部署.md；没配置时只生成数据、跳过部署。
+name: Task Board
+
+on:
+  issues:
+    types: [opened, edited, closed, reopened, deleted, assigned, unassigned, labeled, unlabeled, milestoned, demilestoned]
+  pull_request:
+    types: [opened, edited, closed, reopened, ready_for_review, converted_to_draft]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: task-board
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      BOARD_HOST: ${{ secrets.BOARD_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 生成任务数据
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/board/build-data.mjs
+
+      - name: 未配置服务器，跳过部署
+        if: env.BOARD_HOST == ''
+        run: echo "未设置 BOARD_HOST 等 secrets，跳过部署。"
+
+      - name: 配置 SSH
+        if: env.BOARD_HOST != ''
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.BOARD_SSH_KEY }}" > ~/.ssh/board_key
+          chmod 600 ~/.ssh/board_key
+          echo "${{ secrets.BOARD_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: 同步到服务器
+        if: env.BOARD_HOST != ''
+        run: |
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/board_key -o StrictHostKeyChecking=yes" \
+            board/ "${{ secrets.BOARD_USER }}@${{ secrets.BOARD_HOST }}:${{ secrets.BOARD_PATH }}/"
