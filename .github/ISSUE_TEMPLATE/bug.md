@@ -2,7 +2,7 @@
 name: 问题反馈
 about: 网站显示错误、链接失效、操作异常
 title: '[Bug] '
-labels: bug
+labels: bug, 待整理
 assignees: ''
 ---
 
