@@ -23,7 +23,7 @@
    npm run dev
    ```
 
-   浏览器打开终端里显示的地址（通常是 http://localhost:4321）。改代码保存后页面会自动刷新。
+   浏览器打开终端里显示的地址（通常是 `http://localhost:4321`）。改代码保存后页面会自动刷新。
 
 4. 读一遍 [CONTRIBUTING.md](CONTRIBUTING.md)（怎么提交改动），再照 [docs/示范-给首页加一张卡片.md](docs/示范-给首页加一张卡片.md) 走一遍。
 
