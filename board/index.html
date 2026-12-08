@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <a class="skip-link" href="#board">跳到任务列表</a>
+    <a class="skip-link" href="#tasks-start">跳到任务列表</a>
 
     <header class="topbar">
       <div class="wrap topbar-inner">
@@ -55,7 +55,7 @@
           <ol class="howto-steps">
             <li>
               <span class="step-no">1</span>
-              <div><strong>挑一张「待领取」的卡</strong><p>点开看清"要做什么"和"不做什么"，估一下时间。一次只领一张，全员热身卡除外。</p></div>
+              <div><strong>挑一张全员热身卡或「待领取」的卡</strong><p>点开看清"要做什么"和"不做什么"，估一下时间。全员热身卡每人都要做，普通卡一次只领一张。</p></div>
             </li>
             <li>
               <span class="step-no">2</span>
@@ -83,6 +83,9 @@
           </label>
         </div>
       </section>
+
+      <div id="tasks-start"></div>
+      <section id="multi-section" class="multi-section" aria-labelledby="multi-title" hidden></section>
 
       <nav class="status-tabs" id="status-tabs" aria-label="按状态切换"></nav>
 
