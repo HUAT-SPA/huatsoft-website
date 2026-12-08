@@ -117,3 +117,5 @@ npm run dev
 - 标了【待确认】的内容（群号、加入条件等）由负责人提供，不要自己编。
 - 外部链接加 `target="_blank" rel="noopener"`。
 - 图片要写 `alt` 描述。
+
+- @SuperSummer07 — CS262 HYJ
