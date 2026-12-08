@@ -16,7 +16,7 @@
 
 - 每人同时只能领一张普通卡；带「全员」标签的热身卡每人都要做，可以和普通卡同时领。
 - 不想做了就评论 `/unclaim` 释放，不用不好意思。
-- 领取失败提示"还不是仓库成员"：把 GitHub 用户名发给负责人。
+- 协会开发组成员请先把 GitHub 用户名发给负责人加为仓库协作者，并点邀请链接（Accept invitation）接受，否则 `git push` 会报无权限；未加入协作者的外部同学可走下方的 Fork 流程提 PR。
 
 ## 发 issue（提问题、提建议）
 
@@ -72,6 +72,31 @@ git push -u origin feat/join-page
 
 **提交信息**：`类型: 做了什么`，例如 `fix: 修复手机端导航溢出`。
 
+<details>
+<summary>还不是仓库协作者？（外部同学 Fork 提交流程）</summary>
+
+如果你是协会开发组成员但推送时报 `403` / `Permission denied`，请直接找负责人加协作者（或检查是否还没点 Accept invitation），不用走 Fork。
+
+外部同学参与步骤：
+
+1. 点本仓库右上角 **Fork** 到自己账号下，克隆你的 Fork，并把协会主仓库加为 `upstream`：
+   ```bash
+   git clone https://github.com/<你的用户名>/huatsoft-website.git
+   cd huatsoft-website
+   git remote add upstream https://github.com/HUAT-SPA/huatsoft-website.git
+   ```
+2. 每次建分支前（以及解决 PR 合并冲突时），从 **`upstream`** 拉取主仓库最新 `main`（注意不要拉成自己的 `origin`）：
+   ```bash
+   git switch main
+   git pull upstream main
+   git switch -c feat/join-page
+   ```
+   若 PR 提示冲突，在你的功能分支上运行 `git pull upstream main`，解决冲突并提交后重新 `git push`。
+3. 推送到自己的 Fork：`git push -u origin feat/join-page`，再到 GitHub 点 **Compare & pull request** 向 `HUAT-SPA/huatsoft-website` 的 `main` 提 PR。
+4. 首次提 PR 时，CI 需等负责人点击批准（Approve and run）后才会运行；任务墙状态更新也可能延迟（最长约 1 小时）。
+
+</details>
+
 ## PR 要求
 
 - **一个 PR 只解决一个 issue**，在描述里写 `Closes #编号`。
@@ -96,6 +121,8 @@ git switch 对方的分支名
 npm run dev
 ```
 
+（如果对方是从 Fork 提的 PR，主仓库 `origin` 里没有该分支，可用 `gh pr checkout <PR编号>` 拉到本地。）
+
 ## AI 使用约定
 
 - 可以用 AI 写代码、查报错、解释概念。
@@ -117,5 +144,3 @@ npm run dev
 - 标了【待确认】的内容（群号、加入条件等）由负责人提供，不要自己编。
 - 外部链接加 `target="_blank" rel="noopener"`。
 - 图片要写 `alt` 描述。
-
-- @SuperSummer07 — CS262 HYJ
