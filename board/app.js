@@ -37,8 +37,22 @@ function initials(login) {
   const parts = login.split(/[-_.]+/).filter(Boolean);
   return parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : login.slice(0, 2);
 }
-const avatar = (login) =>
-  `<span class="avatar" style="background:${avatarColor(login)}" title="@${esc(login)}">${esc(initials(login))}</span>`;
+function avatar(login, pr = null) {
+  const st = pr ? PR_STATE[pr.state] : null;
+  const tip = st ? `@${login}（#${pr.number} ${st[0]}）` : `@${login}`;
+  const badge = pr && (pr.state === 'MERGED' || pr.state === 'OPEN')
+    ? `<span class="avatar-dot" style="background:${st[1]}" aria-hidden="true"></span>`
+    : '';
+  return `<span class="avatar" style="background:${avatarColor(login)}" title="${esc(tip)}">${esc(initials(login))}${badge}</span>`;
+}
+
+function multiCounts(t) {
+  return {
+    claimed: t.assignees.length,
+    review: t.prs.filter((p) => p.state === 'OPEN' && !p.isDraft).length,
+    merged: t.prs.filter((p) => p.state === 'MERGED').length,
+  };
+}
 
 const groupColor = (t) => GROUP_COLORS[t.group] || 'var(--g-none)';
 const claimable = (t) => t.status !== 'done' && (t.multi || t.assignees.length === 0);
@@ -110,17 +124,35 @@ function renderMilestones() {
 
 function renderProgress() {
   const tasks = milestoneTasks();
-  const counts = Object.fromEntries(STATUSES.map((s) => [s.key, tasks.filter((t) => t.status === s.key).length]));
+  const single = tasks.filter((t) => !t.multi);
+  const multi = tasks.filter((t) => t.multi);
+  const multiOpen = multi.filter((t) => t.status !== 'done').length;
+  const multiActive = multi.filter((t) => t.status !== 'done' && (t.assignees.length > 0 || t.prs.length > 0)).length;
+  const counts = {
+    todo: single.filter((t) => t.status === 'todo').length,
+    doing: single.filter((t) => t.status === 'doing').length,
+    review: single.filter((t) => t.status === 'review').length,
+    done: tasks.filter((t) => t.status === 'done').length,
+  };
   const total = tasks.length || 1;
   $('#done-count').textContent = counts.done;
   $('#total-count').textContent = tasks.length;
   $('#progress-bar').setAttribute('aria-valuenow', Math.round((counts.done / total) * 100));
-  $('#progress-bar').innerHTML = ['done', 'review', 'doing']
-    .map((k) => `<span style="width:${(counts[k] / total) * 100}%;background:${STATUS_BY_KEY[k].color}"></span>`)
+  const segs = [
+    [counts.done, STATUS_BY_KEY.done.color],
+    [counts.review, STATUS_BY_KEY.review.color],
+    [counts.doing, STATUS_BY_KEY.doing.color],
+    [multiActive, 'var(--g-all)'],
+  ];
+  $('#progress-bar').innerHTML = segs
+    .filter(([n]) => n > 0)
+    .map(([n, c]) => `<span style="width:${(n / total) * 100}%;background:${c}"></span>`)
     .join('');
-  $('#progress-legend').innerHTML = STATUSES.map(
-    (s) => `<li><span class="dot" style="background:${s.color}"></span>${s.label} ${counts[s.key]}</li>`,
-  ).join('');
+  const legend = [
+    ...(multiOpen > 0 ? [`<li><span class="dot" style="background:var(--g-all)"></span>全员 ${multiOpen}</li>`] : []),
+    ...STATUSES.map((s) => `<li><span class="dot" style="background:${s.color}"></span>${s.label} ${counts[s.key]}</li>`),
+  ];
+  $('#progress-legend').innerHTML = legend.join('');
 }
 
 function renderChips() {
@@ -142,7 +174,7 @@ function cardHtml(t) {
   const st = STATUS_BY_KEY[t.status];
   const tags = [t.group ? `<span class="tag tag-group">${esc(t.group)}</span>` : '', ...t.kinds.map((k) => `<span class="tag">${esc(k)}</span>`)].join('');
   const time = t.roles['预计用时'] ? `<span class="card-time">⏱ ${esc(t.roles['预计用时'])}</span>` : '<span></span>';
-  const shown = t.assignees.slice(0, 4).map((a) => avatar(a.login)).join('');
+  const shown = t.assignees.slice(0, 4).map((a) => avatar(a.login, a.pr)).join('');
   const more = t.assignees.length > 4 ? `<span class="avatar avatar-more">+${t.assignees.length - 4}</span>` : '';
   let right = '';
   if (claimable(t)) {
@@ -161,24 +193,82 @@ function cardHtml(t) {
     </li>`;
 }
 
+function multiCardHtml(t) {
+  const { claimed, review, merged } = multiCounts(t);
+  const tags = [t.group ? `<span class="tag tag-group">${esc(t.group)}</span>` : '', ...t.kinds.map((k) => `<span class="tag">${esc(k)}</span>`)].join('');
+  const time = t.roles['预计用时'] ? `<span class="card-time multi-time">⏱ ${esc(t.roles['预计用时'])}</span>` : '';
+  const shown = t.assignees.slice(0, 6).map((a) => avatar(a.login, a.pr)).join('');
+  const more = t.assignees.length > 6 ? `<span class="avatar avatar-more">+${t.assignees.length - 6}</span>` : '';
+  const people = t.assignees.length
+    ? `<span class="claimers" aria-label="已领取：${esc(t.assignees.map((a) => a.login).join('、'))}">${shown}${more}</span>`
+    : '<span class="card-status-line">暂无人领取</span>';
+  let right = '';
+  if (claimable(t)) {
+    right = `<button type="button" class="claim-btn ${claimed ? 'secondary' : ''}" data-claim="${t.number}">${claimed ? '我也领' : '领取'}</button>`;
+  } else if (t.status === 'done') {
+    right = `<span class="card-status-line">${t.closedAt ? '完成于 ' + esc(formatTime(t.closedAt)) : '已完成'}</span>`;
+  }
+  const ariaStatus = t.status === 'done' ? '已完成' : `全员任务，已领 ${claimed} 人，待验收 ${review}，已合并 ${merged}`;
+  return `
+    <li class="card multi-card ${t.status === 'done' ? 'is-done' : ''}" style="--group-color:${groupColor(t)}">
+      <button type="button" class="card-open" data-open="${t.number}" aria-label="查看 #${t.number} ${esc(t.title)}（${ariaStatus}）"></button>
+      <div class="card-top"><span class="card-no">#${pad(t.number)}</span>${tags}${time}</div>
+      <h3 class="card-title">${esc(t.title)}</h3>
+      ${t.summary ? `<p class="card-summary">${inline(t.summary)}</p>` : ''}
+      <div class="multi-stats">
+        <span>已领 <strong>${claimed}</strong> 人</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="${review ? 'is-review' : ''}">待验收 <strong>${review}</strong></span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="${merged ? 'is-done' : ''}">已合并 <strong>${merged}</strong></span>
+      </div>
+      <div class="card-foot">${people}${right}</div>
+    </li>`;
+}
+
 function renderBoard() {
   const tasks = filteredTasks();
-  $('#board').innerHTML = STATUSES.map((s) => {
-    const list = tasks.filter((t) => t.status === s.key);
-    return `
-      <section class="column ${state.mobileStatus === s.key ? 'active' : ''}" aria-labelledby="col-${s.key}">
-        <div class="column-head">
-          <h2 class="column-title" id="col-${s.key}"><span class="dot" style="background:${s.color}"></span>${s.label}</h2>
-          <span class="column-count">${list.length}</span>
-        </div>
-        ${list.length ? `<ul class="cards">${list.map(cardHtml).join('')}</ul>` : `<p class="column-empty">${s.empty}</p>`}
-      </section>`;
-  }).join('');
+  const multiList = tasks.filter((t) => t.multi);
+  const singleList = tasks.filter((t) => !t.multi);
 
-  $('#status-tabs').innerHTML = STATUSES.map((s) => {
-    const n = tasks.filter((t) => t.status === s.key).length;
-    return `<button type="button" class="status-tab" data-status="${s.key}" aria-selected="${state.mobileStatus === s.key}"><span class="dot" style="background:${s.color}"></span>${s.label} ${n}</button>`;
-  }).join('');
+  const multiEl = $('#multi-section');
+  multiEl.hidden = multiList.length === 0;
+  multiEl.innerHTML = multiList.length
+    ? `
+      <div class="multi-head">
+        <div class="multi-title-wrap">
+          <h2 class="column-title" id="multi-title"><span class="dot" style="background:var(--g-all)"></span>全员任务</h2>
+          <span class="multi-sub">每人都要完成一次，不占用普通卡名额</span>
+        </div>
+        <span class="column-count">${multiList.length}</span>
+      </div>
+      <ul class="multi-cards">${multiList.map(multiCardHtml).join('')}</ul>`
+    : '';
+
+  const showSingle = singleList.length > 0 || (tasks.length > 0 && multiList.length === 0);
+  $('#board').hidden = !showSingle;
+  $('#status-tabs').hidden = !showSingle;
+
+  $('#board').innerHTML = showSingle
+    ? STATUSES.map((s) => {
+        const list = singleList.filter((t) => t.status === s.key);
+        return `
+          <section class="column ${state.mobileStatus === s.key ? 'active' : ''}" aria-labelledby="col-${s.key}">
+            <div class="column-head">
+              <h2 class="column-title" id="col-${s.key}"><span class="dot" style="background:${s.color}"></span>${s.label}</h2>
+              <span class="column-count">${list.length}</span>
+            </div>
+            ${list.length ? `<ul class="cards">${list.map(cardHtml).join('')}</ul>` : `<p class="column-empty">${s.empty}</p>`}
+          </section>`;
+      }).join('')
+    : '';
+
+  $('#status-tabs').innerHTML = showSingle
+    ? STATUSES.map((s) => {
+        const n = singleList.filter((t) => t.status === s.key).length;
+        return `<button type="button" class="status-tab" data-status="${s.key}" aria-selected="${state.mobileStatus === s.key}"><span class="dot" style="background:${s.color}"></span>${s.label} ${n}</button>`;
+      }).join('')
+    : '';
 
   $('#empty').hidden = tasks.length > 0;
 }
@@ -257,7 +347,12 @@ function openDrawer(number, focusClaim = false) {
         <span class="tag">${esc(t.milestone)}</span>
       </div>
       <h2 id="drawer-title">${esc(t.title)}</h2>
-      <span class="status-pill" style="color:${st.color}"><span class="dot" style="background:${st.color}"></span>${st.label}</span>
+      ${t.multi && t.status !== 'done'
+        ? (() => {
+            const mc = multiCounts(t);
+            return `<span class="status-pill" style="color:var(--g-all)"><span class="dot" style="background:var(--g-all)"></span>全员任务 · 已领 ${mc.claimed} 人 · 待验收 ${mc.review} · 已合并 ${mc.merged}</span>`;
+          })()
+        : `<span class="status-pill" style="color:${st.color}"><span class="dot" style="background:${st.color}"></span>${st.label}</span>`}
     </header>
     ${t.note ? `<p class="note">${inline(t.note)}</p>` : ''}
     ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${inline(v)}</dd></div>`).join('')}</dl>` : ''}
@@ -320,12 +415,14 @@ function bindEvents() {
     state.mobileStatus = b.dataset.status;
     renderBoard();
   });
-  $('#board').addEventListener('click', (e) => {
+  const onCardClick = (e) => {
     const claim = e.target.closest('[data-claim]');
     if (claim) return openDrawer(Number(claim.dataset.claim), true);
     const open = e.target.closest('[data-open]');
     if (open) openDrawer(Number(open.dataset.open));
-  });
+  };
+  $('#multi-section').addEventListener('click', onCardClick);
+  $('#board').addEventListener('click', onCardClick);
 
   const dlg = $('#drawer');
   // 只有按下和松开都在遮罩上才关闭，避免拖选文字时误关
