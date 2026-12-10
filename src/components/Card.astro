@@ -5,9 +5,10 @@ interface Props {
   title: string;
   description: string;
   href: string;
+  tag?: string;
 }
 
-const { title, description, href } = Astro.props;
+const { title, description, href, tag } = Astro.props;
 const isExternal = href.startsWith('http');
 ---
 
@@ -18,5 +19,6 @@ const isExternal = href.startsWith('http');
   rel={isExternal ? 'noopener' : undefined}
 >
   <h3>{title}{isExternal && ' ↗'}</h3>
+  {tag && <span>{tag}</span>}
   <p>{description}</p>
 </a>
