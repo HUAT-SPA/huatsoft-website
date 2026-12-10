@@ -1,7 +1,7 @@
 # 重新生成任务墙数据并部署到服务器。
 # 触发：issue / PR 变化、每小时兜底一次、手动、以及被 claim.yml 调用
 # （机器人用 GITHUB_TOKEN 改 issue 不会触发其他工作流，所以 claim.yml 要显式调用这里）。
-# 需要的 secrets 见 docs/维护者-任务墙部署.md；没配置时只生成数据、跳过部署。
+# 需要的 secrets 见组织私有运维仓库；没配置时只生成数据、跳过部署。
 name: Task Board
 
 on:
