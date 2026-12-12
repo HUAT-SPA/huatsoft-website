@@ -11,7 +11,8 @@
 
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { stripFrontMatter, parseCard, classifyLabels } from './parse-card.mjs';
 
 const args = process.argv.slice(2);
@@ -93,6 +94,63 @@ function loadSample() {
   });
 }
 
+// ---------- PR 关联校验 ----------
+
+const REF_ITEM_SRC =
+  '(?:https?:\\/\\/github\\.com\\/[A-Za-z0-9_.-]+\\/[A-Za-z0-9_.-]+\\/issues\\/\\d+\\b|[A-Za-z0-9_.-]+\\/[A-Za-z0-9_.-]+#\\d+\\b|(?<![/A-Za-z0-9_.-])#\\d+\\b)';
+const LINK_KEYWORD_RE = new RegExp(
+  `(?:\\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|refs?|references|relat(?:es|ed)\\s+to)|关联)[ \\t]*[:：]?[ \\t]*(${REF_ITEM_SRC}(?:(?:[ \\t]*(?:,|，|、|&|\\band\\b)[ \\t]*|[ \\t]+)${REF_ITEM_SRC})*)`,
+  'gi',
+);
+const REF_TOKEN_RE =
+  /https?:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\/issues\/(\d+)\b|([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)#(\d+)\b|(?<![/A-Za-z0-9_.-])#(\d+)\b/gi;
+
+function collectRefs(text, repoLower, out) {
+  REF_TOKEN_RE.lastIndex = 0;
+  let m;
+  while ((m = REF_TOKEN_RE.exec(text)) !== null) {
+    if (m[1]) {
+      if (!repoLower || m[1].toLowerCase() === repoLower) out.add(Number(m[2]));
+    } else if (m[3]) {
+      if (!repoLower || m[3].toLowerCase() === repoLower) out.add(Number(m[4]));
+    } else if (m[5]) {
+      out.add(Number(m[5]));
+    }
+  }
+}
+
+/** 从 PR 当前正文提取明确关联的 issue 编号集合，避免 CrossReferencedEvent 历史残留 */
+export function extractLinkedIssues(body, repo = '') {
+  const linked = new Set();
+  if (!body) return linked;
+  const repoLower = repo ? repo.toLowerCase() : '';
+  const cleaned = String(body)
+    .replace(/\r\n/g, '\n')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/```[\s\S]*?```/g, '');
+
+  LINK_KEYWORD_RE.lastIndex = 0;
+  let m;
+  while ((m = LINK_KEYWORD_RE.exec(cleaned)) !== null) {
+    collectRefs(m[1], repoLower, linked);
+  }
+
+  let inIssueSection = false;
+  for (const line of cleaned.split('\n')) {
+    if (/^#{1,6}\s*关联\s*issue\b/i.test(line)) {
+      inIssueSection = true;
+      continue;
+    }
+    if (/^#{1,6}\s+/.test(line)) {
+      inIssueSection = false;
+      continue;
+    }
+    if (inIssueSection) collectRefs(line, repoLower, linked);
+  }
+
+  return linked;
+}
+
 // ---------- GitHub 数据 ----------
 
 const QUERY = `
@@ -105,13 +163,13 @@ query($owner: String!, $name: String!, $cursor: String) {
         milestone { title }
         labels(first: 20) { nodes { name } }
         assignees(first: 10) { nodes { login } }
-        closedByPullRequestsReferences(first: 10, includeClosedPrs: true) {
+        closedByPullRequestsReferences(first: 20, includeClosedPrs: true) {
           nodes { number url state isDraft author { login } }
         }
-        timelineItems(itemTypes: [CROSS_REFERENCED_EVENT], first: 30) {
+        timelineItems(itemTypes: [CROSS_REFERENCED_EVENT], first: 100) {
           nodes {
             ... on CrossReferencedEvent {
-              source { ... on PullRequest { number url state isDraft author { login } } }
+              source { ... on PullRequest { number url state isDraft body author { login } } }
             }
           }
         }
@@ -152,7 +210,12 @@ async function loadGitHub() {
         }
       };
       n.closedByPullRequestsReferences.nodes.forEach(addPr);
-      n.timelineItems.nodes.forEach((t) => addPr(t.source));
+      n.timelineItems.nodes.forEach((t) => {
+        // CrossReferencedEvent 不会因 PR 正文修改而移除，需校验 PR 当前正文仍关联本 issue
+        if (t.source && extractLinkedIssues(t.source.body, repo).has(n.number)) {
+          addPr(t.source);
+        }
+      });
       out.push({
         number: n.number,
         title: n.title,
@@ -173,14 +236,16 @@ async function loadGitHub() {
 
 // ---------- 主流程 ----------
 
-const { repo, raws } = SAMPLE ? { repo: 'OWNER/huatsoft-website', raws: loadSample() } : await loadGitHub();
-const data = {
-  generatedAt: new Date().toISOString(),
-  sample: SAMPLE,
-  repo,
-  repoUrl: `https://github.com/${repo}`,
-  tasks: raws.map(toTask),
-};
-mkdirSync(OUT.replace(/[\\/][^\\/]+$/, ''), { recursive: true });
-writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
-console.log(`✓ ${data.tasks.length} 个任务 → ${OUT}`);
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const { repo, raws } = SAMPLE ? { repo: 'OWNER/huatsoft-website', raws: loadSample() } : await loadGitHub();
+  const data = {
+    generatedAt: new Date().toISOString(),
+    sample: SAMPLE,
+    repo,
+    repoUrl: `https://github.com/${repo}`,
+    tasks: raws.map(toTask),
+  };
+  mkdirSync(OUT.replace(/[\\/][^\\/]+$/, ''), { recursive: true });
+  writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
+  console.log(`✓ ${data.tasks.length} 个任务 → ${OUT}`);
+}
