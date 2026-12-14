@@ -1,11 +1,26 @@
 ---
-// 页脚。完善内容见 issue「页脚」。
+// 全站页脚。所有页面通过 BaseLayout 共用。
 import { site } from '../data/site';
+
+const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="container">
-    <!-- TODO(issue 页脚)：年份改为自动生成；补充 OJ 链接和联系入口 -->
-    <p>© 2026 {site.fullName}</p>
+  <div class="container footer-inner">
+    <p class="footer-copy">© {year} {site.fullName}</p>
+    <nav aria-label="页脚链接">
+      <ul class="footer-links">
+        <li>
+          <a href={site.ojUrl} target="_blank" rel="noopener">OJ 平台 ↗</a>
+        </li>
+        <li>
+          <a href="/contact">联系方式</a>
+        </li>
+        <li>
+          <a href={site.githubUrl} target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        </li>
+      </ul>
+    </nav>
+    <!-- 备案号占位：待负责人提供正式备案号文字后补充 -->
   </div>
 </footer>

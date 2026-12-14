@@ -9,6 +9,9 @@ export const site = {
   // OJ 平台地址【待确认：迁移后的正式子域名】
   ojUrl: 'https://oj.huatsoft.top',
 
+  // GitHub 仓库地址
+  githubUrl: 'https://github.com/HUAT-SPA/huatsoft-website',
+
   // 顶部导航。新增页面后在这里加一项。
   nav: [
     { label: '首页', href: '/' },
