@@ -106,7 +106,34 @@ main.container {
   border-top: 1px solid var(--color-border);
   color: var(--color-muted);
   font-size: 0.9rem;
-  padding: var(--space-2) 0;
+  padding: var(--space-3) 0;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}
+.footer-copy {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer-links a {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+.footer-links a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
 }
 
 /* 首页 */
