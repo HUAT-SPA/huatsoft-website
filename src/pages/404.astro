@@ -1,10 +1,126 @@
 ---
-// 找不到页面时显示。完善见 issue「404 页」。
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
 ---
 
 <BaseLayout title="页面不存在">
-  <h1>404</h1>
-  <p>这个页面不存在。</p>
-  <p><a href="/">返回首页</a></p>
+  <section class="not-found">
+    <p class="error-label">ERROR · NOT FOUND</p>
+
+    <h1>404</h1>
+
+    <h2>糟糕，页面走丢了！</h2>
+    <p class="description">
+      你访问的页面可能已被移动、删除，或者链接地址有误。
+    </p>
+
+    <a class="home-button" href="/">← 返回首页</a>
+
+    <div class="quick-links">
+      <p>或者，试试这些？</p>
+
+      <nav aria-label="常用入口">
+        <a href={site.ojUrl} target="_blank" rel="noopener">OJ 平台 ↗</a>
+        <a href="/join">加入我们</a>
+        <a href="/contact">联系方式</a>
+      </nav>
+    </div>
+
+    <p class="code-comment">// 不是你的 Bug，别担心。</p>
+  </section>
 </BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    padding: var(--space-4) 0;
+    text-align: center;
+  }
+
+  /* 错误状态标识 */
+  .error-label {
+    margin: 0;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--color-muted);
+  }
+
+  /* 404 数字 */
+  h1 {
+    margin: var(--space-1) 0;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: clamp(6rem, 18vw, 10rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: var(--color-primary);
+  }
+
+  h2 {
+    margin: var(--space-2) 0 var(--space-1);
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    font-weight: 700;
+  }
+
+  .description {
+    margin: 0 0 var(--space-3);
+    color: var(--color-muted);
+  }
+
+  /* 返回首页按钮 */
+  .home-button {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: var(--color-bg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .home-button:hover {
+    filter: brightness(0.9);
+  }
+
+  /* 常用入口 */
+  .quick-links {
+    margin-top: var(--space-4);
+  }
+
+  .quick-links p {
+    margin: 0 0 var(--space-1);
+    font-size: 0.9rem;
+    color: var(--color-muted);
+  }
+
+  .quick-links nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .quick-links a {
+    padding: var(--space-1) 0;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  .quick-links a:hover {
+    text-decoration: underline;
+  }
+
+  /* 给程序员的小彩蛋 */
+  .code-comment {
+    margin: var(--space-4) 0 0;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+</style>
