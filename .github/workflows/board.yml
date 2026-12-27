@@ -26,6 +26,7 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       BOARD_HOST: ${{ secrets.BOARD_HOST }}
     steps:
@@ -55,6 +56,19 @@ jobs:
       - name: 同步到服务器
         if: env.BOARD_HOST != ''
         run: |
-          rsync -az --delete \
-            -e "ssh -i ~/.ssh/board_key -o StrictHostKeyChecking=yes" \
-            board/ "${{ secrets.BOARD_USER }}@${{ secrets.BOARD_HOST }}:${{ secrets.BOARD_PATH }}/"
+          for attempt in 1 2 3; do
+            echo "第 ${attempt} 次同步到服务器..."
+            code=0
+            timeout 60 rsync -az --delete --timeout=30 \
+              -e "ssh -i ~/.ssh/board_key -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3" \
+              board/ "${{ secrets.BOARD_USER }}@${{ secrets.BOARD_HOST }}:${{ secrets.BOARD_PATH }}/" || code=$?
+            if [ "$code" -eq 0 ]; then
+              exit 0
+            fi
+            echo "::warning::第 ${attempt} 次同步失败（退出码 ${code}）"
+            if [ "$attempt" -lt 3 ]; then
+              sleep $((attempt * 5))
+            fi
+          done
+          echo "::error::连续 3 次同步到服务器失败"
+          exit 1
